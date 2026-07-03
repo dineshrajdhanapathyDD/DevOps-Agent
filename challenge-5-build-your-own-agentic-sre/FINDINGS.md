@@ -40,3 +40,13 @@ Now you know the pattern: **create something → break it → ask the agent → 
 
 - [ ] Screenshot 1: the agent's diagnosis
 - [ ] Screenshot 2: recovery — service healthy again
+
+---
+
+## References
+
+- [AgentOps Chaos Lab Full Project Repository](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)
+- [Challenge 1: Meet Your Agent](../challenge-1-meet-your-agent/FINDINGS.md)
+- [Challenge 2: First Investigation](../challenge-2-first-investigation/FINDINGS.md)
+- [Challenge 3: Stress & Diagnose](../challenge-3-stress-and-diagnose/FINDINGS.md)
+- [Challenge 4: Bad Deploy Detective](../challenge-4-bad-deploy-detective/FINDINGS.md)

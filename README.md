@@ -20,6 +20,8 @@ A hands-on series of challenges using **AWS DevOps Agent** to investigate, diagn
 
 **Goal:** Introduce yourself to the AWS DevOps Agent. Ask about your account resources, health status, and topology.
 
+![meet the agent.drawio.png](https://images.tomarkdown.dev/uploaded/317xsywn2jcurs7y.png)
+
 **What I Learned:**
 - The agent can inventory all resources across regions (407 resources, 5 regions)
 - It provides real-time health checks across Lambda, API Gateway, DynamoDB, App Runner
@@ -31,7 +33,9 @@ A hands-on series of challenges using **AWS DevOps Agent** to investigate, diagn
 
 **Scenario:** A Lambda function `challenge2-broken-fn` fails on every invocation.
 
-**Root Cause:** `NameError: name 'config' is not defined` — the code references a variable that was never declared.
+![investigation-diagram.drawio.png](https://images.tomarkdown.dev/uploaded/o3hhnocv0uid1oj8.png)
+
+**Root Cause:** `NameError: name 'config' is not defined`  the code references a variable that was never declared.
 
 **Fix:** Added an environment variable `VALUE` and updated the code to use `os.environ["VALUE"]`.
 
@@ -42,6 +46,8 @@ A hands-on series of challenges using **AWS DevOps Agent** to investigate, diagn
 ### Challenge 3: Stress & Diagnose ⭐⭐⭐
 
 **Scenario:** An EC2 instance `challenge3-stress` is at 100% CPU with alarms firing.
+
+![stress-diagnose-diagram.drawio.png](https://images.tomarkdown.dev/uploaded/0dxvqb3otmv7cpgs.png)
 
 **Root Cause:** CloudFormation UserData script launches infinite bash busy-loops on boot (`while true; do :; done`), spawning one per vCPU.
 
@@ -54,6 +60,8 @@ A hands-on series of challenges using **AWS DevOps Agent** to investigate, diagn
 ### Challenge 4: Bad Deploy Detective ⭐⭐⭐⭐
 
 **Scenario:** A Lambda function `challenge4-app-fn` with correct code fails on every request after a deploy.
+
+![bad-deploy-diagram.drawio.png](https://images.tomarkdown.dev/uploaded/8xn19f5nktvq5xq9.png)
 
 **Root Cause:** The Lambda execution role was missing `dynamodb:GetItem` permission — it only had `AWSLambdaBasicExecutionRole` for CloudWatch Logs.
 
@@ -73,14 +81,14 @@ A hands-on series of challenges using **AWS DevOps Agent** to investigate, diagn
 
 ## Tools & Services Used
 
-- **AWS DevOps Agent** — AI-powered investigation and diagnosis
-- **CloudFormation** — Infrastructure as Code for deploying challenge stacks
-- **CloudWatch** — Alarms, metrics, and logs
-- **Lambda** — Serverless compute (Challenges 1, 2, 4)
-- **EC2** — Virtual servers (Challenge 3)
-- **DynamoDB** — NoSQL database (Challenge 4)
-- **IAM** — Identity and access management (Challenge 4)
-- **Systems Manager (SSM)** — Remote instance access (Challenge 3)
+- **AWS DevOps Agent** - AI-powered investigation and diagnosis
+- **CloudFormation** - Infrastructure as Code for deploying challenge stacks
+- **CloudWatch** - Alarms, metrics, and logs
+- **Lambda** - Serverless compute (Challenges 1, 2, 4)
+- **EC2** - Virtual servers (Challenge 3)
+- **DynamoDB** - NoSQL database (Challenge 4)
+- **IAM** - Identity and access management (Challenge 4)
+- **Systems Manager (SSM)** - Remote instance access (Challenge 3)
 
 ## Prerequisites
 
@@ -97,3 +105,13 @@ Each challenge creates AWS resources that may incur costs. Always destroy infras
 aws cloudformation delete-stack --stack-name challenge-<N> --region us-east-1
 aws cloudformation wait stack-delete-complete --stack-name challenge-<N> --region us-east-1
 ```
+
+---
+
+## References
+
+- [AgentOps Chaos Lab - Full Project Repository](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)
+- [AWS DevOps Agent Documentation](https://docs.aws.amazon.com/devops-agent/)
+- [AWS CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/)
+- [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/)
+- [Amazon CloudWatch User Guide](https://docs.aws.amazon.com/cloudwatch/)

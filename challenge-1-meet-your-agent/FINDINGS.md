@@ -4,17 +4,22 @@
 
 ## Overview
 
-Say hello to AWS DevOps Agent. Chat with it and ask about your AWS account — no breaking anything yet. This proves your free trial works.
+Say hello to AWS DevOps Agent. Chat with it and ask about your AWS account  no breaking anything yet. This proves your free trial works.
+
+
+![meet the agent.drawio.png](https://images.tomarkdown.dev/uploaded/317xsywn2jcurs7y.png)
 
 ## Prerequisites
 
-- Finish SETUP.md — Should have an Agent Space called `bss-may-2026`
+- Finish SETUP.md  Should have an Agent Space called `bss-may-2026`
 
 ## Steps
 
 1. Open the AWS DevOps Agent web app (the operator screen from setup).
 2. Find the Chat box (usually "Chat with DevOps Agent").
 
+
+----
 
 
 
@@ -90,7 +95,7 @@ Here's what I found in your AWS account (`466742534146`):
 
 ---
 
-A few things I noticed that might be worth looking into: there are MemoryDB/ElastiCache parameter groups but no active clusters, a Neptune parameter group in ap-south-1 with no cluster, and some security groups in ap-south-1 without associated compute — these could be leftover from deprovisioned resources.
+A few things I noticed that might be worth looking into: there are MemoryDB/ElastiCache parameter groups but no active clusters, a Neptune parameter group in ap-south-1 with no cluster, and some security groups in ap-south-1 without associated compute  these could be leftover from deprovisioned resources.
 
 Let me know if you'd like to dig deeper into any of these areas!
 
@@ -111,7 +116,7 @@ Let me know if you'd like to dig deeper into any of these areas!
 
 Let me check the health of your infrastructure right now.
 
-Great news — **everything looks healthy!** 🟢
+Great news **everything looks healthy!** 🟢
 
 Here's the quick summary from the last 30 minutes:
 
@@ -123,7 +128,7 @@ Here's the quick summary from the last 30 minutes:
 | **App Runner** (`serenova-backend`) | Running ✅ |
 | **DynamoDB** (20 tables) | 0 throttles, 0 system errors |
 
-Your `serenova-backend` App Runner service shows no traffic in this window — it's either idle or seeing very low usage, which is normal if it's a dev environment.
+Your `serenova-backend` App Runner service shows no traffic in this window it's either idle or seeing very low usage, which is normal if it's a dev environment.
 
 Let me know if you'd like me to dig into latency trends or anything else!
 
@@ -200,15 +205,15 @@ Check recent deployments
 
 ## Recent Deployments
 
-No deployments in the last 7 days — your environment has been stable. The most recent activity was about 4 weeks ago:
+No deployments in the last 7 days your environment has been stable. The most recent activity was about 4 weeks ago:
 
 ### Last Deployment Activity (May 27–31)
 
 | Date | Application | What Changed | Status |
 |------|-------------|--------------|--------|
-| **May 31** | ai-serverless-app (frontend) | Amplify build — README update | ✅ |
-| **May 30** | ai-serverless-app (frontend) | 4 Amplify builds — project updates | ✅ |
-| **May 27** | ai-serverless-app (backend) | SAM deploy — 8 Lambda functions + API Gateway | ✅ |
+| **May 31** | ai-serverless-app (frontend) | Amplify build README update | ✅ |
+| **May 30** | ai-serverless-app (frontend) | 4 Amplify builds project updates | ✅ |
+| **May 27** | ai-serverless-app (backend) | SAM deploy 8 Lambda functions + API Gateway | ✅ |
 
 ### Other Applications
 

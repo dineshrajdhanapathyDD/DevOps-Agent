@@ -3,9 +3,11 @@
 > **Difficulty:** Hard | **Status:** Completed
 
 ## The Scenario
-A small EC2 server (`challenge3-stress`) has become **painfully slow**. Users are complaining, dashboards look unhappy, and an alarm has gone red — but nobody knows why. The server isn't misconfigured in any obvious way; something is *running* on it.
+A small EC2 server (`challenge3-stress`) has become **painfully slow**. Users are complaining, dashboards look unhappy, and an alarm has gone red but nobody knows why. The server isn't misconfigured in any obvious way; something is *running* on it.
 
-Your job: use **AWS DevOps Agent** to diagnose the slowdown, identify what's eating the resources, and bring the server back to health. The README won't tell you the cause — investigate and find it.
+![stress-diagnose-diagram.drawio.png](https://images.tomarkdown.dev/uploaded/0dxvqb3otmv7cpgs.png)
+
+Your job: use **AWS DevOps Agent** to diagnose the slowdown, identify what's eating the resources, and bring the server back to health. The README won't tell you the cause investigate and find it.
 
 ---
 
@@ -31,7 +33,7 @@ Your job: use **AWS DevOps Agent** to diagnose the slowdown, identify what's eat
 
 ### 1. Create the infrastructure
 
-**Option A — AWS CLI (fastest).** From this challenge's folder, run:
+**Option A - AWS CLI (fastest).** From this challenge's folder, run:
 ```bash
 aws cloudformation deploy \
   --stack-name challenge-3 \
@@ -50,7 +52,7 @@ Successfully created/updated stack - challenge-3.
 ![Success created stack.png](https://images.tomarkdown.dev/uploaded/2o74v7hxb66hru0f.png)
 
 ---
->**Option B — Console (point-and-click).**
+>**Option B - Console (point-and-click).**
 >1. Console search → **CloudFormation** → **Create stack** → **With >new resources (standard)**.
 >   > ⚠️ Pick **"standard"**, NOT "With existing resources (import >resources)" — the import option throws a `DeletionPolicy` error.
 >2. **Choose an existing template** → **Upload a template file** → >**Choose file**.
@@ -279,32 +281,32 @@ Look for this field:
 
 Let me check what the investigation has found so far so I can give you specific prevention advice.
 
-The investigation found the root cause — your CloudFormation stack's UserData script is launching infinite CPU busy-loops every time the instance boots. Here's how to prevent this from happening again:
+The investigation found the root cause your CloudFormation stack's UserData script is launching infinite CPU busy-loops every time the instance boots. Here's how to prevent this from happening again:
 
 ## Prevention Steps
 
 ### 1. Fix the CloudFormation Template
-Remove the busy-loop script from the `challenge-3` stack's UserData. This is the root fix — without it, the problem will recur on every instance launch or reboot.
+Remove the busy-loop script from the `challenge-3` stack's UserData. This is the root fix without it, the problem will recur on every instance launch or reboot.
 
 ### 2. Add Proactive Monitoring
 | What to Monitor | Why |
 |-----------------|-----|
 | **CPUCreditBalance alarm** | A drop toward 0 gives you early warning *before* the instance becomes completely saturated |
-| **CPUUtilization alarm at lower threshold** | Your current alarm fires at 70% — consider a warning alarm at 50% to catch issues earlier |
+| **CPUUtilization alarm at lower threshold** | Your current alarm fires at 70% consider a warning alarm at 50% to catch issues earlier |
 
 ### 3. Process Controls
-- **Require peer review of UserData changes** — use CloudFormation change sets and review them before deployment
+- **Require peer review of UserData changes** use CloudFormation change sets and review them before deployment
 - **Audit UserData scripts** in your templates for runaway processes, infinite loops, or resource-intensive operations
 
 ### 4. Consider Credit Mode
 Your `t3.micro` is in `unlimited` mode, which allowed it to accumulate surplus credits (and charges). For workloads that shouldn't burst heavily, switch to `standard` mode to cap CPU usage instead of incurring extra costs.
 
 ### 5. Automated Remediation (Optional)
-Set up an **SSM Automation runbook** that automatically kills high-CPU processes when an alarm fires — this provides a safety net while you fix the underlying issue.
+Set up an **SSM Automation runbook** that automatically kills high-CPU processes when an alarm fires this provides a safety net while you fix the underlying issue.
 
 ---
 
-**Key point:** Simply restarting or replacing this instance won't help — the loops will re-launch on boot. You need to update the CloudFormation template first, then redeploy.
+**Key point:** Simply restarting or replacing this instance won't help the loops will re-launch on boot. You need to update the CloudFormation template first, then redeploy.
 
 Would you like me to look at the current CloudFormation template to help you identify exactly what to change?
 
@@ -316,7 +318,7 @@ Would you like me to look at the current CloudFormation template to help you ide
 
 Do this the moment you finish — EC2 bills by the hour.
 
-**Option A — AWS CLI:**
+**Option A - AWS CLI:**
 
 Delete the CloudFormation stack
 ```bash
@@ -335,6 +337,6 @@ This command waits until the stack has been completely deleted. It won't print a
 ![Delete stack.png](https://images.tomarkdown.dev/uploaded/wa8hyzzbksph5opd.png)
 
 
->**Option B — Console:** CloudFormation → `challenge-3` → >**Delete** → confirm, wait for **DELETE_COMPLETE**.
+>**Option B - Console:** CloudFormation → `challenge-3` → >**Delete** → confirm, wait for **DELETE_COMPLETE**.
 >
 >Then confirm **EC2 → Instances** shows the instance terminated.

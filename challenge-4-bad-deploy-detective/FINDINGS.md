@@ -3,9 +3,11 @@
 > **Difficulty:** Expert | **Status:** Completed
 
 ## The Scenario
-An app (`challenge4-app-fn`) that reads from a DynamoDB table **used to work fine**. After a recent deploy, **every request fails** — but when you open the code, it looks completely correct. The bug isn't where you'd expect. Something *around* the function changed during that deploy.
+An app (`challenge4-app-fn`) that reads from a DynamoDB table **used to work fine**. After a recent deploy, **every request fails** but when you open the code, it looks completely correct. The bug isn't where you'd expect. Something *around* the function changed during that deploy.
 
-Your job: use **AWS DevOps Agent** to find why a function with correct-looking code still fails on every run, and fix it. This one is harder on purpose — the root cause is not in the code. The README won't tell you what it is.
+![bad-deploy-diagram.drawio.png](https://images.tomarkdown.dev/uploaded/8xn19f5nktvq5xq9.png)
+
+Your job: use **AWS DevOps Agent** to find why a function with correct-looking code still fails on every run, and fix it. This one is harder on purpose the root cause is not in the code. The README won't tell you what it is.
 
 ---
 
@@ -115,7 +117,7 @@ Successfully created/updated stack - challenge-4.
 
 ## Root Cause Found: Missing IAM Permission
 
-Your code is indeed correct — the issue is that the Lambda's execution role is **missing the `dynamodb:GetItem` permission**.
+Your code is indeed correct the issue is that the Lambda's execution role is **missing the `dynamodb:GetItem` permission**.
 
 ### What's Happening
 
@@ -158,13 +160,13 @@ Policies:
           Resource: arn:aws:dynamodb:us-east-1:466742534146:table/challenge4-data
 ```
 
-⚠️ If you only apply the CLI fix, the next CloudFormation deployment will revert it — so make sure to update the template too.
+⚠️ If you only apply the CLI fix, the next CloudFormation deployment will revert it so make sure to update the template too.
 
 
 
 
 ### 4. Apply the fix (required)
-1. Use what the agent found to correct the problem — the fix is **not** a code change.
+1. Use what the agent found to correct the problem - the fix is **not** a code change.
 2. Run **Test** again — it should now succeed and the alarm `challenge4-app-fn-errors` should clear.
    > ℹ️ A healthy response returns the seeded product, e.g. `{"statusCode": 200, "body": "{\"item\": {\"id\": {\"S\": \"1\"}, \"product\": {\"S\": \"Builders Hoodie\"}, \"price\": {\"N\": \"49\"}}}"}`.
 
@@ -235,9 +237,9 @@ Great question — catching missing IAM permissions before they hit production i
 
 ### 1. **Static Policy Analysis in CI/CD**
 Use tools that scan your CloudFormation/Terraform templates for IAM gaps:
-- **IAM Access Analyzer** — AWS native; can validate policies and check for overly permissive or missing permissions
-- **cfn-guard** — AWS tool for policy-as-code rules (e.g., "every Lambda with a DynamoDB table reference must have GetItem permission")
-- **checkov** or **tfsec** — open-source scanners that catch common misconfigurations
+- **IAM Access Analyzer** - AWS native; can validate policies and check for overly permissive or missing permissions
+- **cfn-guard** - AWS tool for policy-as-code rules (e.g., "every Lambda with a DynamoDB table reference must have GetItem permission")
+- **checkov** or **tfsec** - open-source scanners that catch common misconfigurations
 
 ### 2. **Require Integration Tests Before Merge**
 Add a CI step that deploys to a staging environment and runs a basic smoke test that exercises the actual code path (e.g., invoke the Lambda and confirm a 200 response). This would have caught the `AccessDeniedException` immediately.
@@ -263,7 +265,7 @@ MyFunction:
 ```
 
 ### 5. **Pre-Deploy Checklist or PR Template**
-Sometimes low-tech works — a PR checklist item like "If adding a new AWS service call, did you add the IAM permission?" catches a surprising number of issues.
+Sometimes low-tech works a PR checklist item like "If adding a new AWS service call, did you add the IAM permission?" catches a surprising number of issues.
 
 ---
 

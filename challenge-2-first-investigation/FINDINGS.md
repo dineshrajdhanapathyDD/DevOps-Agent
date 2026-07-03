@@ -5,6 +5,9 @@
 ## The Scenario
 - A teammate deployed a small Lambda function called challenge2-broken-fn. Ever since it went live, every single run fails. Nobody has had time to look at it.
 
+
+![investigation-diagram.drawio.png](https://images.tomarkdown.dev/uploaded/o3hhnocv0uid1oj8.png)
+
 Your job: deploy the stack, trigger the function so it fails, then use AWS DevOps Agent to work out what is actually wrong and how to fix it. The README won't tell you the cause - that's the whole point. Go find it.
 
 ---
