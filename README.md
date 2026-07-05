@@ -10,7 +10,7 @@ A hands-on series of challenges using **AWS DevOps Agent** to investigate, diagn
 | 2 | [First Investigation](./challenge-2-first-investigation/FINDINGS.md) | ⭐⭐ Medium | Lambda debugging, CloudWatch alarms | Completed |
 | 3 | [Stress & Diagnose](./challenge-3-stress-and-diagnose/FINDINGS.md) | ⭐⭐⭐ Hard | EC2 diagnostics, CPU analysis, SSM | Completed |
 | 4 | [Bad Deploy Detective](./challenge-4-bad-deploy-detective/FINDINGS.md) | ⭐⭐⭐⭐ Expert | IAM permissions, DynamoDB, CloudFormation | Completed |
-| 5 | [Build Your Own Agentic SRE](./challenge-5-build-your-own-agentic-sre/FINDINGS.md) | 🚀 Innovate | Design your own failure scenario | In Progress |
+| 5 | [Build Your Own AgentOps Chaos Lab](./challenge-5-build-your-own-agentic-sre/FINDINGS.md) | 🚀 Innovate | Multi-agent chaos engineering, AI-orchestrated incident response | Completed |
 
 ---
 
@@ -71,11 +71,24 @@ A hands-on series of challenges using **AWS DevOps Agent** to investigate, diagn
 
 ---
 
-### Challenge 5: Build Your Own Agentic SRE 🚀
+### Challenge 5: Build Your Own AgentOps Chaos Lab 🚀
 
-**Goal:** Design your own failure scenario using the pattern: **create → break → diagnose → fix**.
+**Difficulty:** Innovate | **Status:** Completed
 
-**Status:** In Progress — see the [FINDINGS.md](./challenge-5-build-your-own-agentic-sre/FINDINGS.md) for ideas and template.
+The final challenge encouraged participants to go beyond troubleshooting a single AWS resource and design an **agentic AI-powered operations platform** capable of investigating complex, multi-service failures.
+
+Instead of creating another isolated infrastructure issue, I built **[AgentOps Chaos Lab](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)** — a multi-agent chaos engineering platform where specialized AI agents collaborate to investigate deliberately injected failures across AWS services. The platform combines chaos engineering with agentic AI to detect incidents, correlate signals from CloudWatch, CloudTrail, Lambda, ECS, and IAM, identify root causes, and generate prioritized recovery plans.
+
+**Highlights:**
+- Built a **multi-agent investigation system** with Infrastructure, Security, Deployment, Cost, MCP Health, and Recovery agents
+- Created a **Chaos Engine** capable of injecting real and simulated AWS failures
+- Correlated signals from multiple AWS services into unified incidents
+- Generated automated recovery runbooks and CLI commands
+- Validated investigation results against the **AWS DevOps Agent** for comparison and confidence
+
+This project expands the ideas from the first four challenges by moving from **AI-assisted troubleshooting** to **AI-orchestrated incident response**.
+
+**Full Repository:** [github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)
 
 ---
 
@@ -110,7 +123,7 @@ aws cloudformation wait stack-delete-complete --stack-name challenge-<N> --regio
 
 ## References
 
-- [AgentOps Chaos Lab - Full Project Repository](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)
+- [AgentOps Chaos Lab - Full Project Repository](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git) — Challenge 5 source code, architecture, and documentation
 - [AWS DevOps Agent Documentation](https://docs.aws.amazon.com/devops-agent/)
 - [AWS CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/)
 - [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/)

@@ -1,51 +1,70 @@
-# Challenge 5: Build Your Own Agentic SRE 🚀
+# Challenge 5: Build Your Own AgentOps Chaos Lab 🚀
 
-> **Difficulty:** Innovate | **Status:** In Progress
+> **Difficulty:** Innovate | **Status:** Completed
 
 ## Goal
 
-Now you know the pattern: **create something → break it → ask the agent → fix it.** For this challenge, **invent your own break** and show the agent solving it.
+The final challenge encouraged participants to go beyond troubleshooting a single AWS resource and design an **agentic AI-powered operations platform** capable of investigating complex, multi-service failures.
 
-## The Pattern
+Instead of creating another isolated infrastructure issue, I built **AgentOps Chaos Lab** — a multi-agent chaos engineering platform where specialized AI agents collaborate to investigate deliberately injected failures across AWS services. The platform combines chaos engineering with agentic AI to detect incidents, correlate signals from CloudWatch, CloudTrail, Lambda, ECS, and IAM, identify root causes, and generate prioritized recovery plans.
 
-1. Deploy an AWS resource (Lambda, EC2, API Gateway, etc.)
-2. Introduce a deliberate failure (misconfiguration, resource exhaustion, permission issue, etc.)
-3. Use AWS DevOps Agent to diagnose the issue
-4. Apply the fix based on the agent's findings
-5. Document everything with screenshots
+## What I Built
 
-## Ideas for Your Own Break
+### Multi-Agent Investigation System
 
-| Idea | Service | Failure Type |
-|------|---------|-------------|
-| Timeout trap | Lambda | Set timeout to 1s with a 3s sleep |
-| Memory crunch | Lambda | Allocate too little memory for a heavy operation |
-| Wrong VPC | Lambda/RDS | Place Lambda in a VPC without NAT for external calls |
-| Throttle storm | DynamoDB | Set provisioned capacity to 1 RCU and blast reads |
-| Security group lock | EC2/RDS | Remove inbound rules after setup |
+| Agent | Role |
+|-------|------|
+| Infrastructure Agent | Monitors EC2, ECS, Lambda health and resource utilization |
+| Security Agent | Analyzes IAM policies, security groups, and CloudTrail anomalies |
+| Deployment Agent | Tracks CloudFormation drift, failed deployments, and rollback triggers |
+| Cost Agent | Detects cost anomalies and resource waste patterns |
+| MCP Health Agent | Monitors Model Context Protocol server health and connectivity |
+| Recovery Agent | Generates prioritized runbooks and CLI remediation commands |
 
-## Findings
+### Chaos Engine
 
-*(Document your custom challenge findings here)*
+A purpose-built engine capable of injecting real and simulated AWS failures:
+- Lambda timeout and memory exhaustion
+- IAM permission removal mid-operation
+- Security group lockdown
+- DynamoDB throttle storms
+- ECS task failures and service instability
 
-### Root Cause
+### Unified Incident Correlation
 
-> (what the agent found)
+The platform correlates signals from multiple AWS services into unified incidents — connecting a Lambda error to an IAM policy change to a CloudFormation deployment, showing the full causal chain rather than isolated symptoms.
 
-### Fix Applied
+## Highlights
 
-> (what you changed to resolve the issue)
+- Built a **multi-agent investigation system** with Infrastructure, Security, Deployment, Cost, MCP Health, and Recovery agents
+- Created a **Chaos Engine** capable of injecting real and simulated AWS failures
+- Correlated signals from multiple AWS services into unified incidents
+- Generated automated recovery runbooks and CLI commands
+- Validated investigation results against the **AWS DevOps Agent** for comparison and confidence
 
-### Evidence
+## How It Extends Challenges 1–4
 
-- [ ] Screenshot 1: the agent's diagnosis
-- [ ] Screenshot 2: recovery — service healthy again
+| Challenge | Approach | Challenge 5 Evolution |
+|-----------|----------|----------------------|
+| #1 Meet Your Agent | Single-service exploration | Multi-service topology mapping |
+| #2 First Investigation | One Lambda error | Cross-service error correlation |
+| #3 Stress & Diagnose | One EC2 CPU issue | Multi-resource exhaustion patterns |
+| #4 Bad Deploy Detective | One IAM permission gap | Full deployment pipeline analysis |
+| #5 AgentOps Chaos Lab | — | AI-orchestrated incident response |
+
+This project moves from **AI-assisted troubleshooting** to **AI-orchestrated incident response**.
+
+## Repository
+
+**Full source code, architecture, and documentation:**
+
+[AgentOps Chaos Lab — GitHub Repository](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)
 
 ---
 
 ## References
 
-- [AgentOps Chaos Lab Full Project Repository](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)
+- [AgentOps Chaos Lab — Full Project Repository](https://github.com/dineshrajdhanapathyDD/AgentOps-Chaos-Lab.git)
 - [Challenge 1: Meet Your Agent](../challenge-1-meet-your-agent/FINDINGS.md)
 - [Challenge 2: First Investigation](../challenge-2-first-investigation/FINDINGS.md)
 - [Challenge 3: Stress & Diagnose](../challenge-3-stress-and-diagnose/FINDINGS.md)
